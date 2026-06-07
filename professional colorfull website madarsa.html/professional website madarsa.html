@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Darul Islam Institute</title>
+
+  <style>
+    body { margin:0; font-family: Arial; }
+
+    header {
+      background:#1fccbe;
+      color:white;
+      padding:15px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    nav a { color:white; margin:0 10px; text-decoration:none; }
+
+    /* LOGO ANIMATION */
+    .logo {
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      animation: floating 6s ease-in-out infinite;
+    }
+
+    @keyframes floating Logo {
+      0% { transform: floating(0deg) scale(1); }
+      50% { transform: floating(180deg) scale(1.1); }
+      100% { transform: floating(360deg) scale(1); }
+    }
+
+    .hero {
+      background:linear-gradient(to right,#22c55e,#06b6d4);
+      color:white;
+      text-align:center;
+      padding:80px 20px;
+    }
+
+    .hero img {
+      width:120px;
+      margin-bottom:20px;
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .btn {
+      background:white;
+      color:#0f766e;
+      padding:10px 20px;
+      border:none;
+      border-radius:20px;
+      cursor:pointer;
+    }
+
+    .section { padding:50px 20px; text-align:center; }
+
+    .courses {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:20px;
+    }
+
+    .card {
+      background:#f0fdf4;
+      padding:20px;
+      width:200px;
+      border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    input, textarea {
+      width:80%; padding:10px; margin:10px;
+      border-radius:5px; border:1px solid #ccc;
+    }
+
+    footer {
+      background:#0f766e;
+      color:white;
+      text-align:center;
+      padding:15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="darul islam logo.png" class="logo">
+    <h2>Darul Islam Institute</h2>
+  </div>
+
+  <nav>
+    <a href="#Home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#about">About</a>
+    <a href="#contact-section">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="darul islam logo.png">
+  <h1>Learn Quran Online</h1>
+  <p>Join Us and learn with Tajweed</p>
+  <button class="btn" onclick="enrollNow()">Enroll Now</button>
+</section>
+
+<section id="courses" class="section">
+  <h2>Our Courses</h2>
+  <div class="courses">
+    <div class="card">Noorani Qaida</div>
+    <div class="card">Nazra Quran</div>
+    <div class="card">With Tajweed</div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>About Us</h2>
+  <p>We provide Quranic education for students around the world.</p>
+</section>
+
+<section id="contact-section" class="section">
+  <h2>Online Admission Form</h2>
+
+  <form onsubmit="return submitForm()">
+    <input type="text" id="name" placeholder="Your Name" required><br>
+    <input type="email" id="email" placeholder="Your Email" required><br>
+    <input type="tel" id="phone" placeholder="Your Contact Number" required><br>
+    <textarea id="message" placeholder="Your Message"></textarea><br>
+    <button class="btn">Submit</button>
+  </form>
+
+  <p id="response" style="color:green; font-weight:bold;"></p>
+</section>
+
+<footer>
+  <p>© 2026 Darul Islam Institute</p>
+</footer>
+
+<script>
+  function enrollNow() {
+    alert("Welcome! Please fill the admission form below.");
+    document.getElementById("contact-section").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function submitForm() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+
+    if (name === "" || email === "" || phone === "") {
+      alert("Please fill all required fields");
+      return false;
+    }
+
+    document.getElementById("response").innerText =
+      "Thank you " + name + "! Your form has been submitted.";
+
+    return false;
+  }
+</script>
+
+</body>
+</html>
